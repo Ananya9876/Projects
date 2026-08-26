@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= START SCREEN ================= -->
+
+    <section id="startScreen" class="screen active">
+
+        <div class="top-logo">
+            InterviewAI
+        </div>
+
+        <div class="start-content">
+
+            <span class="badge">AI INTERVIEW SIMULATOR</span>
+
+            <h1>Practice Like You're<br>In a Real Interview</h1>
+
+            <p>
+                Choose your interview round and let the AI interviewer
+                guide the conversation.
+            </p>
+
+            <div class="round-container">
+
+                <!-- HR -->
+                <div
+                    class="round-card"
+                    id="hrCard"
+                    onclick="selectRound('hr')"
+                >
+
+                    <div class="round-icon">
+                        👔
+                    </div>
+
+                    <h2>HR Interview</h2>
+
+                    <p>
+                        Practice introduction, strengths,
+                        weaknesses, career goals and behavioral
+                        questions.
+                    </p>
+
+                    <span>HR Round</span>
+
+                </div>
+
+
+                <!-- TECHNICAL -->
+                <div
+                    class="round-card"
+                    id="technicalCard"
+                    onclick="selectRound('technical')"
+                >
+
+                    <div class="round-icon">
+                        💻
+                    </div>
+
+                    <h2>Technical Interview</h2>
+
+                    <p>
+                        Practice questions related to programming,
+                        projects, Java, databases and problem solving.
+                    </p>
+
+                    <span>Technical Round</span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="startInterviewBtn"
+                class="start-btn"
+                onclick="startInterview()"
+                disabled
+            >
+                Start Interview →
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= INTERVIEW SCREEN ================= -->
+
+    <section id="interviewScreen" class="screen">
+
+        <div class="interview-top">
+
+            <div class="top-logo">
+                InterviewAI
+            </div>
+
+            <div class="question-counter">
+                Question
+                <strong id="questionNumber">1</strong>
+            </div>
+
+        </div>
+
+
+        <div class="interview-container">
+
+
+            <!-- AI INTERVIEWER -->
+
+            <div class="interviewer-section">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+                <div class="interviewer-name">
+                    <h3>AI Interviewer</h3>
+
+                    <p id="interviewerStatus">
+                        Getting ready...
+                    </p>
+                </div>
+
+                <div
+                    class="voice-animation"
+                    id="voiceAnimation"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUESTION -->
+
+            <div class="question-box">
+
+                <span class="small-label">
+                    INTERVIEWER
+                </span>
+
+                <h1 id="questionText">
+                    Tell me about yourself.
+                </h1>
+
+                <button
+                    class="replay-btn"
+                    onclick="speakQuestion()"
+                >
+                    🔊 Replay
+                </button>
+
+            </div>
+
+
+
+            <!-- ANSWER -->
+
+            <div
+                class="answer-box"
+                id="answerBox"
+            >
+
+                <div class="answer-top">
+
+                    <div>
+
+                        <span class="small-label">
+                            YOUR ANSWER
+                        </span>
+
+                        <p id="answerStatus">
+                            Waiting for the interviewer...
+                        </p>
+
+                    </div>
+
+                    <div id="timer">
+                        00:00
+                    </div>
+
+                </div>
+
+
+                <div class="mic-area">
+
+                    <div
+                        class="mic-circle"
+                        id="micCircle"
+                    >
+                        🎙️
+                    </div>
+
+                    <h3 id="micTitle">
+                        Get ready...
+                    </h3>
+
+                    <p id="micDescription">
+                        The microphone will start automatically.
+                    </p>
+
+                </div>
+
+
+                <div
+                    class="transcript"
+                    id="transcript"
+                >
+                    Your answer will appear here...
+                </div>
+
+            </div>
+
+
+            <div class="silence-info">
+
+                <span class="dot"></span>
+
+                <span>
+                    Your answer will automatically finish
+                    after a short pause.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FEEDBACK SCREEN ================= -->
+
+    <section id="feedbackScreen" class="screen">
+
+        <div class="feedback-container">
+
+            <div class="top-logo">
+                InterviewAI
+            </div>
+
+            <div class="feedback-heading">
+
+                <span class="badge">
+                    INTERVIEW COMPLETE
+                </span>
+
+                <h1>Great Job! 🎉</h1>
+
+                <p>
+                    Here's your interview performance.
+                </p>
+
+            </div>
+
+
+            <!-- SCORE -->
+
+            <div class="overall-card">
+
+                <div class="score-circle">
+
+                    <span id="overallScore">
+                        0
+                    </span>
+
+                    <small>
+                        /100
+                    </small>
+
+                </div>
+
+                <div>
+
+                    <h2 id="feedbackTitle">
+                        Keep Practicing
+                    </h2>
+
+                    <p id="feedbackSummary">
+                        You completed the interview.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCORES -->
+
+            <div class="score-grid">
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+                        💬
+                    </div>
+
+                    <h3>
+                        Communication
+                    </h3>
+
+                    <div class="progress">
+                        <div id="communicationBar"></div>
+                    </div>
+
+                    <span id="communicationScore">
+                        0/100
+                    </span>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+                        🗣️
+                    </div>
+
+                    <h3>
+                        Fluency
+                    </h3>
+
+                    <div class="progress">
+                        <div id="fluencyBar"></div>
+                    </div>
+
+                    <span id="fluencyScore">
+                        0/100
+                    </span>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Answer Quality
+                    </h3>
+
+                    <div class="progress">
+                        <div id="qualityBar"></div>
+                    </div>
+
+                    <span id="qualityScore">
+                        0/100
+                    </span>
+
+                </div>
+
+
+                <div class="score-card">
+
+                    <div class="score-icon">
+                        💪
+                    </div>
+
+                    <h3>
+                        Confidence
+                    </h3>
+
+                    <div class="progress">
+                        <div id="confidenceBar"></div>
+                    </div>
+
+                    <span id="confidenceScore">
+                        0/100
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUGGESTIONS -->
+
+            <div class="suggestions">
+
+                <h2>
+                    💡 Feedback
+                </h2>
+
+                <ul id="suggestionsList"></ul>
+
+            </div>
+
+
+            <div class="feedback-buttons">
+
+                <button
+                    class="secondary-btn"
+                    onclick="goHome()"
+                >
+                    ← Home
+                </button>
+
+                <button
+                    class="start-btn"
+                    onclick="restartInterview()"
+                >
+                    Practice Again →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
