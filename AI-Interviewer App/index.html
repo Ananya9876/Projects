@@ -1,38 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>AI Interview Practice</title>
-    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
+
 
 <body>
 
 <div class="app">
 
-    <!-- ================= START SCREEN ================= -->
 
-    <section id="startScreen" class="screen active">
+    <!-- =====================================================
+         START SCREEN
+    ====================================================== -->
+
+    <section
+        id="startScreen"
+        class="screen active"
+    >
 
         <div class="top-logo">
             InterviewAI
         </div>
 
+
         <div class="start-content">
 
-            <span class="badge">AI INTERVIEW SIMULATOR</span>
+            <span class="badge">
+                AI INTERVIEW SIMULATOR
+            </span>
 
-            <h1>Practice Like You're<br>In a Real Interview</h1>
+
+            <h1>
+                Practice Like You're<br>
+                In a Real Interview
+            </h1>
+
 
             <p>
                 Choose your interview round and let the AI interviewer
                 guide the conversation.
             </p>
 
+
+            <!-- ================= ROUND SELECTION ================= -->
+
             <div class="round-container">
 
-                <!-- HR -->
+
+                <!-- HR INTERVIEW -->
+
                 <div
                     class="round-card"
                     id="hrCard"
@@ -43,7 +75,11 @@
                         👔
                     </div>
 
-                    <h2>HR Interview</h2>
+
+                    <h2>
+                        HR Interview
+                    </h2>
+
 
                     <p>
                         Practice introduction, strengths,
@@ -51,12 +87,17 @@
                         questions.
                     </p>
 
-                    <span>HR Round</span>
+
+                    <span>
+                        HR Round
+                    </span>
 
                 </div>
 
 
-                <!-- TECHNICAL -->
+
+                <!-- TECHNICAL INTERVIEW -->
+
                 <div
                     class="round-card"
                     id="technicalCard"
@@ -67,19 +108,29 @@
                         💻
                     </div>
 
-                    <h2>Technical Interview</h2>
+
+                    <h2>
+                        Technical Interview
+                    </h2>
+
 
                     <p>
                         Practice questions related to programming,
                         projects, Java, databases and problem solving.
                     </p>
 
-                    <span>Technical Round</span>
+
+                    <span>
+                        Technical Round
+                    </span>
 
                 </div>
 
             </div>
 
+
+
+            <!-- ================= START BUTTON ================= -->
 
             <button
                 id="startInterviewBtn"
@@ -96,9 +147,17 @@
 
 
 
-    <!-- ================= INTERVIEW SCREEN ================= -->
+    <!-- =====================================================
+         INTERVIEW SCREEN
+    ====================================================== -->
 
-    <section id="interviewScreen" class="screen">
+    <section
+        id="interviewScreen"
+        class="screen"
+    >
+
+
+        <!-- ================= TOP BAR ================= -->
 
         <div class="interview-top">
 
@@ -106,32 +165,55 @@
                 InterviewAI
             </div>
 
+
             <div class="question-counter">
+
                 Question
-                <strong id="questionNumber">1</strong>
+
+                <strong id="questionNumber">
+                    1
+                </strong>
+
+                <span>
+                    / 5
+                </span>
+
             </div>
 
         </div>
 
 
+
         <div class="interview-container">
 
 
-            <!-- AI INTERVIEWER -->
+            <!-- =================================================
+                 AI INTERVIEWER
+            ================================================== -->
 
             <div class="interviewer-section">
+
 
                 <div class="ai-avatar">
                     🤖
                 </div>
 
+
                 <div class="interviewer-name">
-                    <h3>AI Interviewer</h3>
+
+                    <h3>
+                        AI Interviewer
+                    </h3>
+
 
                     <p id="interviewerStatus">
                         Getting ready...
                     </p>
+
                 </div>
+
+
+                <!-- Voice animation -->
 
                 <div
                     class="voice-animation"
@@ -150,17 +232,22 @@
 
 
 
-            <!-- QUESTION -->
+            <!-- =================================================
+                 QUESTION
+            ================================================== -->
 
             <div class="question-box">
+
 
                 <span class="small-label">
                     INTERVIEWER
                 </span>
 
+
                 <h1 id="questionText">
                     Tell me about yourself.
                 </h1>
+
 
                 <button
                     class="replay-btn"
@@ -173,14 +260,20 @@
 
 
 
-            <!-- ANSWER -->
+            <!-- =================================================
+                 ANSWER
+            ================================================== -->
 
             <div
                 class="answer-box"
                 id="answerBox"
             >
 
+
+                <!-- ANSWER HEADER -->
+
                 <div class="answer-top">
+
 
                     <div>
 
@@ -188,11 +281,15 @@
                             YOUR ANSWER
                         </span>
 
+
                         <p id="answerStatus">
                             Waiting for the interviewer...
                         </p>
 
                     </div>
+
+
+                    <!-- Timer -->
 
                     <div id="timer">
                         00:00
@@ -201,7 +298,13 @@
                 </div>
 
 
+
+                <!-- =================================================
+                     MICROPHONE
+                ================================================== -->
+
                 <div class="mic-area">
+
 
                     <div
                         class="mic-circle"
@@ -210,9 +313,11 @@
                         🎙️
                     </div>
 
+
                     <h3 id="micTitle">
                         Get ready...
                     </h3>
+
 
                     <p id="micDescription">
                         The microphone will start automatically.
@@ -220,20 +325,19 @@
 
                 </div>
 
-
-                <div
-                    class="transcript"
-                    id="transcript"
-                >
-                    Your answer will appear here...
-                </div>
-
             </div>
 
 
+
+            <!-- =================================================
+                 SILENCE INFORMATION
+            ================================================== -->
+
             <div class="silence-info">
 
+
                 <span class="dot"></span>
+
 
                 <span>
                     Your answer will automatically finish
@@ -248,23 +352,41 @@
 
 
 
-    <!-- ================= FEEDBACK SCREEN ================= -->
+    <!-- =====================================================
+         FEEDBACK SCREEN
+    ====================================================== -->
 
-    <section id="feedbackScreen" class="screen">
+    <section
+        id="feedbackScreen"
+        class="screen"
+    >
+
 
         <div class="feedback-container">
+
+
+            <!-- LOGO -->
 
             <div class="top-logo">
                 InterviewAI
             </div>
 
+
+
+            <!-- ================= FEEDBACK HEADING ================= -->
+
             <div class="feedback-heading">
+
 
                 <span class="badge">
                     INTERVIEW COMPLETE
                 </span>
 
-                <h1>Great Job! 🎉</h1>
+
+                <h1>
+                    Great Job! 🎉
+                </h1>
+
 
                 <p>
                     Here's your interview performance.
@@ -273,15 +395,21 @@
             </div>
 
 
-            <!-- SCORE -->
+
+            <!-- =================================================
+                 OVERALL SCORE
+            ================================================== -->
 
             <div class="overall-card">
 
+
                 <div class="score-circle">
+
 
                     <span id="overallScore">
                         0
                     </span>
+
 
                     <small>
                         /100
@@ -289,11 +417,13 @@
 
                 </div>
 
+
                 <div>
 
                     <h2 id="feedbackTitle">
                         Keep Practicing
                     </h2>
+
 
                     <p id="feedbackSummary">
                         You completed the interview.
@@ -304,23 +434,37 @@
             </div>
 
 
-            <!-- SCORES -->
+
+            <!-- =================================================
+                 SCORE CARDS
+            ================================================== -->
 
             <div class="score-grid">
 
+
+                <!-- COMMUNICATION -->
+
                 <div class="score-card">
+
 
                     <div class="score-icon">
                         💬
                     </div>
 
+
                     <h3>
                         Communication
                     </h3>
 
+
                     <div class="progress">
-                        <div id="communicationBar"></div>
+
+                        <div
+                            id="communicationBar"
+                        ></div>
+
                     </div>
+
 
                     <span id="communicationScore">
                         0/100
@@ -329,19 +473,30 @@
                 </div>
 
 
+
+                <!-- FLUENCY -->
+
                 <div class="score-card">
+
 
                     <div class="score-icon">
                         🗣️
                     </div>
 
+
                     <h3>
                         Fluency
                     </h3>
 
+
                     <div class="progress">
-                        <div id="fluencyBar"></div>
+
+                        <div
+                            id="fluencyBar"
+                        ></div>
+
                     </div>
+
 
                     <span id="fluencyScore">
                         0/100
@@ -350,19 +505,30 @@
                 </div>
 
 
+
+                <!-- ANSWER QUALITY -->
+
                 <div class="score-card">
+
 
                     <div class="score-icon">
                         🧠
                     </div>
 
+
                     <h3>
                         Answer Quality
                     </h3>
 
+
                     <div class="progress">
-                        <div id="qualityBar"></div>
+
+                        <div
+                            id="qualityBar"
+                        ></div>
+
                     </div>
+
 
                     <span id="qualityScore">
                         0/100
@@ -371,19 +537,30 @@
                 </div>
 
 
+
+                <!-- CONFIDENCE -->
+
                 <div class="score-card">
+
 
                     <div class="score-icon">
                         💪
                     </div>
 
+
                     <h3>
                         Confidence
                     </h3>
 
+
                     <div class="progress">
-                        <div id="confidenceBar"></div>
+
+                        <div
+                            id="confidenceBar"
+                        ></div>
+
                     </div>
+
 
                     <span id="confidenceScore">
                         0/100
@@ -394,20 +571,32 @@
             </div>
 
 
-            <!-- SUGGESTIONS -->
+
+            <!-- =================================================
+                 FEEDBACK / SUGGESTIONS
+            ================================================== -->
 
             <div class="suggestions">
+
 
                 <h2>
                     💡 Feedback
                 </h2>
 
-                <ul id="suggestionsList"></ul>
+
+                <ul id="suggestionsList">
+                </ul>
 
             </div>
 
 
+
+            <!-- =================================================
+                 BUTTONS
+            ================================================== -->
+
             <div class="feedback-buttons">
+
 
                 <button
                     class="secondary-btn"
@@ -415,6 +604,7 @@
                 >
                     ← Home
                 </button>
+
 
                 <button
                     class="start-btn"
@@ -429,9 +619,18 @@
 
     </section>
 
+
 </div>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+====================================================== -->
 
 <script src="script.js"></script>
 
+
 </body>
+
 </html>

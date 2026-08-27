@@ -1,23 +1,125 @@
 // =====================================================
-// INTERVIEW QUESTIONS
+// AI INTERVIEW SIMULATOR
 // =====================================================
 
-const questions = {
+
+// =====================================================
+// QUESTION BANK
+// =====================================================
+
+const questionBank = {
+
+    // ================= HR QUESTIONS =================
 
     hr: [
+
         "Tell me about yourself.",
+
         "Why do you want to join our company?",
-        "What are your strengths and weaknesses?",
+
+        "What are your greatest strengths?",
+
+        "What is one weakness you are currently working on?",
+
+        "Where do you see yourself in the next five years?",
+
+        "Why should we hire you?",
+
         "Tell me about a challenge you faced and how you handled it.",
-        "Where do you see yourself in the next five years?"
+
+        "Tell me about a time when you worked as part of a team.",
+
+        "How do you handle pressure and deadlines?",
+
+        "What motivates you to do your best work?",
+
+        "How do you handle criticism or negative feedback?",
+
+        "Tell me about a mistake you made and what you learned from it.",
+
+        "Why did you choose engineering as your career?",
+
+        "What are your short-term career goals?",
+
+        "What are your long-term career goals?",
+
+        "How do you prioritize your work when you have multiple tasks?",
+
+        "What kind of work environment do you prefer?",
+
+        "How would your friends or teammates describe you?",
+
+        "What are you expecting from your first job?",
+
+        "How do you deal with failure?",
+
+        "Tell me about an achievement you are proud of.",
+
+        "How do you manage your time?",
+
+        "Are you comfortable learning new technologies?",
+
+        "What makes you different from other candidates?",
+
+        "Do you prefer working independently or in a team?"
+
     ],
 
+
+    // ================= TECHNICAL QUESTIONS =================
+
     technical: [
+
         "Explain one of your major projects.",
+
+        "What are the four main principles of object-oriented programming?",
+
         "What is the difference between an ArrayList and a LinkedList in Java?",
-        "What is object-oriented programming? Explain its main principles.",
-        "What is the difference between a primary key and a foreign key in a database?",
-        "If your application suddenly becomes very slow, how would you find and fix the problem?"
+
+        "What is the difference between method overloading and method overriding?",
+
+        "What is inheritance in Java?",
+
+        "What is the difference between an interface and an abstract class?",
+
+        "What is exception handling in Java?",
+
+        "What is the difference between == and equals in Java?",
+
+        "What is a primary key and what is a foreign key?",
+
+        "What is normalization in DBMS?",
+
+        "What is the difference between DELETE, DROP and TRUNCATE?",
+
+        "What is a JOIN in SQL?",
+
+        "What is the difference between INNER JOIN and LEFT JOIN?",
+
+        "What is an API?",
+
+        "What is the difference between frontend and backend development?",
+
+        "What is MVC architecture?",
+
+        "What is a REST API?",
+
+        "What is the difference between GET and POST?",
+
+        "What is Git and why is it used?",
+
+        "What is the difference between Git and GitHub?",
+
+        "What happens when you enter a URL into a browser?",
+
+        "What is the difference between HTTP and HTTPS?",
+
+        "What is a database index?",
+
+        "How would you debug an application that suddenly becomes slow?",
+
+        "Explain one difficult technical problem you faced in a project and how you solved it."
+
     ]
 
 };
@@ -28,6 +130,8 @@ const questions = {
 // =====================================================
 
 let selectedRound = null;
+
+let questions = [];
 
 let currentQuestion = 0;
 
@@ -46,18 +150,25 @@ let currentTranscript = "";
 let allAnswers = [];
 
 
-// How long the candidate must stay silent
-// before we consider the answer finished.
+// =====================================================
+// SILENCE SETTINGS
+// =====================================================
+
+// 2 seconds of silence means answer is finished.
+
 const SILENCE_TIME = 2000;
 
 
 // =====================================================
-// SELECT ROUND
+// SELECT INTERVIEW ROUND
 // =====================================================
 
 function selectRound(round) {
 
     selectedRound = round;
+
+
+    // Remove previous selection
 
     document
         .getElementById("hrCard")
@@ -68,6 +179,8 @@ function selectRound(round) {
         .classList.remove("selected");
 
 
+    // Select HR
+
     if (round === "hr") {
 
         document
@@ -76,6 +189,8 @@ function selectRound(round) {
 
     }
 
+
+    // Select Technical
 
     if (round === "technical") {
 
@@ -86,9 +201,37 @@ function selectRound(round) {
     }
 
 
+    // Enable Start button
+
     document
         .getElementById("startInterviewBtn")
         .disabled = false;
+}
+
+
+// =====================================================
+// SELECT 5 RANDOM QUESTIONS
+// =====================================================
+
+function selectRandomQuestions() {
+
+    const bank =
+        questionBank[selectedRound];
+
+
+    // Make a copy so original question bank
+    // is not modified.
+
+    const shuffled =
+        [...bank].sort(
+            () => Math.random() - 0.5
+        );
+
+
+    // Select only 5 questions
+
+    questions =
+        shuffled.slice(0, 5);
 }
 
 
@@ -98,7 +241,14 @@ function selectRound(round) {
 
 function startInterview() {
 
-    if (!selectedRound) return;
+    if (!selectedRound) {
+
+        return;
+
+    }
+
+
+    // Reset everything
 
     currentQuestion = 0;
 
@@ -107,18 +257,33 @@ function startInterview() {
     currentTranscript = "";
 
 
+    // Get a NEW random set of 5 questions
+
+    selectRandomQuestions();
+
+
+    // Hide start screen
+
     document
         .getElementById("startScreen")
         .classList.remove("active");
+
+
+    // Hide feedback
 
     document
         .getElementById("feedbackScreen")
         .classList.remove("active");
 
+
+    // Show interview screen
+
     document
         .getElementById("interviewScreen")
         .classList.add("active");
 
+
+    // Start first question
 
     showQuestion();
 }
@@ -132,19 +297,23 @@ function showQuestion() {
 
     clearTimers();
 
+
     currentTranscript = "";
 
-    const questionList =
-        questions[selectedRound];
 
     const question =
-        questionList[currentQuestion];
+        questions[currentQuestion];
 
+
+    // Display question
 
     document
         .getElementById("questionText")
-        .textContent = question;
+        .textContent =
+        question;
 
+
+    // Question number
 
     document
         .getElementById("questionNumber")
@@ -152,11 +321,7 @@ function showQuestion() {
         currentQuestion + 1;
 
 
-    document
-        .getElementById("transcript")
-        .textContent =
-        "Your answer will appear here...";
-
+    // Status
 
     document
         .getElementById("answerStatus")
@@ -181,10 +346,17 @@ function showQuestion() {
         .classList.remove("recording");
 
 
+    document
+        .getElementById("micCircle")
+        .textContent =
+        "🎙️";
+
+
     resetTimer();
 
 
-    // Wait a little before interviewer starts
+    // Wait a little before speaking
+
     setTimeout(() => {
 
         speakQuestion();
@@ -199,21 +371,26 @@ function showQuestion() {
 
 function speakQuestion() {
 
-    if (!("speechSynthesis" in window)) {
+    if (
+        !("speechSynthesis" in window)
+    ) {
 
         alert(
             "Speech synthesis is not supported in this browser."
         );
 
         return;
+
     }
 
+
+    // Stop previous speech
 
     speechSynthesis.cancel();
 
 
     const question =
-        questions[selectedRound][currentQuestion];
+        questions[currentQuestion];
 
 
     const speech =
@@ -226,6 +403,8 @@ function speakQuestion() {
 
     speech.volume = 1;
 
+
+    // ================= SPEECH START =================
 
     speech.onstart = function() {
 
@@ -245,8 +424,16 @@ function speakQuestion() {
             .textContent =
             "Interviewer is speaking";
 
+
+        document
+            .getElementById("micDescription")
+            .textContent =
+            "Listen to the question...";
+
     };
 
+
+    // ================= SPEECH END =================
 
     speech.onend = function() {
 
@@ -261,10 +448,7 @@ function speakQuestion() {
             .classList.remove("active");
 
 
-        // =============================================
-        // IMPORTANT:
         // Automatically start microphone
-        // =============================================
 
         setTimeout(() => {
 
@@ -274,6 +458,8 @@ function speakQuestion() {
 
     };
 
+
+    // Speak
 
     speechSynthesis.speak(speech);
 }
@@ -290,154 +476,222 @@ function setupRecognition() {
         window.webkitSpeechRecognition;
 
 
+    // Browser doesn't support speech recognition
+
     if (!SpeechRecognition) {
 
         alert(
-            "Speech recognition is not supported. Please use Google Chrome."
+            "Speech recognition is not supported in this browser. Please use Google Chrome."
         );
 
         return null;
+
     }
 
 
-    const recognition =
+    const recognitionInstance =
         new SpeechRecognition();
 
 
-    recognition.continuous = true;
+    // Keep listening
 
-    recognition.interimResults = true;
-
-    recognition.lang = "en-IN";
+    recognitionInstance.continuous = true;
 
 
-    // ================================================
-    // WHEN SPEECH IS DETECTED
-    // ================================================
+    // Get results while speaking
 
-    recognition.onresult = function(event) {
-
-        if (!isRecording) return;
+    recognitionInstance.interimResults = true;
 
 
-        // User is speaking.
-        // Therefore reset silence timer.
+    // Indian English
 
-        clearTimeout(silenceTimer);
-
-
-        let transcript = "";
+    recognitionInstance.lang = "en-IN";
 
 
-        for (
-            let i = event.resultIndex;
-            i < event.results.length;
-            i++
-        ) {
+    // =================================================
+    // SPEECH RESULT
+    // =================================================
 
-            transcript +=
-                event.results[i][0].transcript;
-        }
+    recognitionInstance.onresult =
+        function(event) {
 
+            if (!isRecording) {
 
-        currentTranscript += transcript;
-
-
-        document
-            .getElementById("transcript")
-            .textContent =
-            currentTranscript;
-
-
-        document
-            .getElementById("answerStatus")
-            .textContent =
-            "Listening...";
-
-
-        // ============================================
-        // START SILENCE TIMER
-        // ============================================
-
-        silenceTimer = setTimeout(() => {
-
-            finishAnswer();
-
-        }, SILENCE_TIME);
-
-    };
-
-
-    recognition.onerror = function(event) {
-
-        console.log(
-            "Speech recognition error:",
-            event.error
-        );
-
-
-        // Ignore normal browser errors
-        // and allow recognition to continue.
-
-        if (
-            event.error === "no-speech" ||
-            event.error === "aborted"
-        ) {
-            return;
-        }
-
-    };
-
-
-    recognition.onend = function() {
-
-        // Chrome sometimes automatically
-        // stops SpeechRecognition.
-
-        // If we are still recording,
-        // restart it.
-
-        if (isRecording) {
-
-            try {
-
-                recognition.start();
-
-            } catch (error) {
-
-                console.log(error);
+                return;
 
             }
 
-        }
 
-    };
+            // User is speaking.
+            // Therefore cancel previous silence timer.
+
+            clearTimeout(silenceTimer);
 
 
-    return recognition;
+            let transcript = "";
+
+
+            // Read speech results
+
+            for (
+                let i = event.resultIndex;
+                i < event.results.length;
+                i++
+            ) {
+
+                transcript +=
+                    event.results[i][0].transcript;
+
+            }
+
+
+            // Save internally
+
+            currentTranscript += transcript;
+
+
+            // =========================================
+            // IMPORTANT
+            // =========================================
+            // We DO NOT display transcript.
+            //
+            // It is only stored internally.
+            // =========================================
+
+
+            document
+                .getElementById("answerStatus")
+                .textContent =
+                "Listening...";
+
+
+            document
+                .getElementById("micTitle")
+                .textContent =
+                "You're speaking";
+
+
+            document
+                .getElementById("micDescription")
+                .textContent =
+                "Keep speaking. I'll automatically detect when you're finished.";
+
+
+            // =========================================
+            // START SILENCE TIMER
+            // =========================================
+
+            silenceTimer =
+                setTimeout(() => {
+
+                    finishAnswer();
+
+                }, SILENCE_TIME);
+
+        };
+
+
+    // =================================================
+    // RECOGNITION ERROR
+    // =================================================
+
+    recognitionInstance.onerror =
+        function(event) {
+
+            console.log(
+                "Speech recognition error:",
+                event.error
+            );
+
+
+            // Don't stop for these normal events
+
+            if (
+                event.error === "no-speech" ||
+                event.error === "aborted"
+            ) {
+
+                return;
+
+            }
+
+        };
+
+
+    // =================================================
+    // RECOGNITION END
+    // =================================================
+
+    recognitionInstance.onend =
+        function() {
+
+            // Chrome sometimes stops recognition
+            // automatically.
+
+            // If user is still answering,
+            // start it again.
+
+            if (isRecording) {
+
+                try {
+
+                    recognitionInstance.start();
+
+                } catch (error) {
+
+                    console.log(
+                        "Recognition restart:",
+                        error
+                    );
+
+                }
+
+            }
+
+        };
+
+
+    return recognitionInstance;
 }
 
 
 // =====================================================
-// START ANSWER AUTOMATICALLY
+// START ANSWER
 // =====================================================
 
 function startAnswer() {
 
-    if (isRecording) return;
+    // Already recording?
 
+    if (isRecording) {
+
+        return;
+
+    }
+
+
+    // Setup speech recognition
 
     recognition =
         setupRecognition();
 
 
-    if (!recognition) return;
+    if (!recognition) {
 
+        return;
+
+    }
+
+
+    // Start recording
 
     isRecording = true;
 
+
     currentTranscript = "";
 
+
+    // Update UI
 
     document
         .getElementById("answerStatus")
@@ -474,8 +728,12 @@ function startAnswer() {
         "Listening to you...";
 
 
+    // Start timer
+
     startTimer();
 
+
+    // Start microphone
 
     try {
 
@@ -483,9 +741,13 @@ function startAnswer() {
 
     } catch (error) {
 
-        console.log(error);
+        console.log(
+            "Could not start microphone:",
+            error
+        );
 
     }
+
 }
 
 
@@ -495,16 +757,29 @@ function startAnswer() {
 
 function finishAnswer() {
 
-    if (!isRecording) return;
+    if (!isRecording) {
 
+        return;
+
+    }
+
+
+    // Stop recording state
 
     isRecording = false;
 
 
+    // Stop silence timer
+
     clearTimeout(silenceTimer);
+
+
+    // Stop timer
 
     clearInterval(timerInterval);
 
+
+    // Stop speech recognition
 
     if (recognition) {
 
@@ -520,6 +795,8 @@ function finishAnswer() {
 
     }
 
+
+    // Update microphone UI
 
     document
         .getElementById("micCircle")
@@ -541,7 +818,7 @@ function finishAnswer() {
     document
         .getElementById("micDescription")
         .textContent =
-        "Moving to the next question...";
+        "Preparing the next question...";
 
 
     document
@@ -550,13 +827,7 @@ function finishAnswer() {
         "Answer completed";
 
 
-    document
-        .getElementById("interviewerStatus")
-        .textContent =
-        "Preparing next question...";
-
-
-    // Save answer
+    // Save answer internally
 
     allAnswers.push(
         currentTranscript.trim()
@@ -564,15 +835,17 @@ function finishAnswer() {
 
 
     // ================================================
-    // NEXT QUESTION
+    // CHECK IF MORE QUESTIONS EXIST
     // ================================================
 
     setTimeout(() => {
 
         if (
             currentQuestion <
-            questions[selectedRound].length - 1
+            questions.length - 1
         ) {
+
+            // Next question
 
             currentQuestion++;
 
@@ -580,11 +853,14 @@ function finishAnswer() {
 
         } else {
 
+            // Interview finished
+
             showFeedback();
 
         }
 
-    }, 800);
+    }, 900);
+
 }
 
 
@@ -596,7 +872,9 @@ function startTimer() {
 
     clearInterval(timerInterval);
 
+
     seconds = 0;
+
 
     updateTimer();
 
@@ -609,6 +887,7 @@ function startTimer() {
             updateTimer();
 
         }, 1000);
+
 }
 
 
@@ -626,6 +905,7 @@ function updateTimer() {
         .getElementById("timer")
         .textContent =
         `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+
 }
 
 
@@ -633,9 +913,12 @@ function resetTimer() {
 
     clearInterval(timerInterval);
 
+
     seconds = 0;
 
+
     updateTimer();
+
 }
 
 
@@ -648,6 +931,7 @@ function clearTimers() {
     clearTimeout(silenceTimer);
 
     clearInterval(timerInterval);
+
 
     if (recognition) {
 
@@ -663,7 +947,9 @@ function clearTimers() {
 
     }
 
+
     isRecording = false;
+
 }
 
 
@@ -675,20 +961,30 @@ function showFeedback() {
 
     clearTimers();
 
+
+    // Stop interviewer voice
+
     speechSynthesis.cancel();
 
+
+    // Hide interview
 
     document
         .getElementById("interviewScreen")
         .classList.remove("active");
 
 
+    // Show feedback
+
     document
         .getElementById("feedbackScreen")
         .classList.add("active");
 
 
+    // Calculate feedback
+
     calculateFeedback();
+
 }
 
 
@@ -703,6 +999,8 @@ function calculateFeedback() {
     let answeredQuestions = 0;
 
 
+    // Count answers
+
     allAnswers.forEach(answer => {
 
         if (
@@ -714,23 +1012,30 @@ function calculateFeedback() {
 
 
             const words =
-                answer.trim().split(/\s+/);
+                answer
+                    .trim()
+                    .split(/\s+/);
 
 
-            totalWords += words.length;
+            totalWords +=
+                words.length;
 
         }
 
     });
 
 
-    let communication = 65;
+    // ================================================
+    // BASIC SCORE CALCULATION
+    // ================================================
 
-    let fluency = 65;
+    let communication = 60;
 
-    let quality = 65;
+    let fluency = 60;
 
-    let confidence = 65;
+    let quality = 60;
+
+    let confidence = 60;
 
 
     // More detailed answers
@@ -753,30 +1058,43 @@ function calculateFeedback() {
     }
 
 
-    // Completed answers
+    // Answer completion
 
     communication +=
-        answeredQuestions * 2;
+        answeredQuestions * 3;
 
 
     quality +=
+        answeredQuestions * 3;
+
+
+    fluency +=
         answeredQuestions * 2;
 
 
-    // Keep scores below 100
+    confidence +=
+        answeredQuestions * 2;
+
+
+    // Maximum 100
 
     communication =
         Math.min(communication, 100);
 
+
     fluency =
         Math.min(fluency, 100);
+
 
     quality =
         Math.min(quality, 100);
 
+
     confidence =
         Math.min(confidence, 100);
 
+
+    // Overall score
 
     const overall =
         Math.round(
@@ -789,7 +1107,9 @@ function calculateFeedback() {
         );
 
 
-    // Display scores
+    // ================================================
+    // DISPLAY SCORES
+    // ================================================
 
     document
         .getElementById("overallScore")
@@ -821,6 +1141,8 @@ function calculateFeedback() {
         `${confidence}/100`;
 
 
+    // Progress bars
+
     document
         .getElementById("communicationBar")
         .style.width =
@@ -845,26 +1167,32 @@ function calculateFeedback() {
         `${confidence}%`;
 
 
-    // Feedback title
+    // ================================================
+    // FEEDBACK TITLE
+    // ================================================
 
     let title;
 
 
     if (overall >= 85) {
 
-        title = "Excellent Interview! 🌟";
+        title =
+            "Excellent Interview! 🌟";
 
     } else if (overall >= 70) {
 
-        title = "Good Performance! 👍";
+        title =
+            "Good Performance! 👍";
 
     } else if (overall >= 55) {
 
-        title = "Keep Practicing! 💪";
+        title =
+            "Keep Practicing! 💪";
 
     } else {
 
-        title = "More Practice Needed 📚";
+        title =
+            "More Practice Needed 📚";
 
     }
 
@@ -878,17 +1206,20 @@ function calculateFeedback() {
     document
         .getElementById("feedbackSummary")
         .textContent =
-        `You answered ${answeredQuestions} out of ${questions[selectedRound].length} questions.`;
+        `You answered ${answeredQuestions} out of ${questions.length} questions.`;
 
 
+    // ================================================
+    // SUGGESTIONS
+    // ================================================
 
-    // Suggestions
+    const suggestionsList =
+        document.getElementById(
+            "suggestionsList"
+        );
 
-    const list =
-        document.getElementById("suggestionsList");
 
-
-    list.innerHTML = "";
+    suggestionsList.innerHTML = "";
 
 
     const suggestions = [];
@@ -897,20 +1228,20 @@ function calculateFeedback() {
     if (totalWords < 100) {
 
         suggestions.push(
-            "Try to give slightly more detailed answers and support your points with examples."
+            "Try to give more detailed answers and support your points with specific examples."
         );
 
     } else {
 
         suggestions.push(
-            "Your answers contained useful detail. Continue explaining your points with specific examples."
+            "Your answers contained useful detail. Continue supporting your points with real examples."
         );
 
     }
 
 
     suggestions.push(
-        "Use the STAR method for behavioral questions: Situation, Task, Action and Result."
+        "For HR questions, use the STAR method: Situation, Task, Action and Result."
     );
 
 
@@ -920,46 +1251,52 @@ function calculateFeedback() {
 
 
     suggestions.push(
-        "Maintain a natural pace and pause briefly when you need to think."
+        "Maintain a natural speaking pace and pause briefly when you need to think."
     );
 
 
     if (overall < 75) {
 
         suggestions.push(
-            "Practice speaking for 1–2 minutes every day to improve interview confidence and fluency."
+            "Practice speaking for 1–2 minutes every day to improve your confidence and fluency."
         );
 
     } else {
 
         suggestions.push(
-            "Try more challenging interview questions to continue improving your confidence."
+            "Try more challenging interview questions to continue improving your interview skills."
         );
 
     }
 
 
-    suggestions.forEach(text => {
+    suggestions.forEach(
+        suggestion => {
 
-        const li =
-            document.createElement("li");
+            const li =
+                document.createElement("li");
 
-        li.textContent = text;
 
-        list.appendChild(li);
+            li.textContent =
+                suggestion;
 
-    });
+
+            suggestionsList.appendChild(li);
+
+        }
+    );
 
 }
 
 
 // =====================================================
-// HOME
+// GO HOME
 // =====================================================
 
 function goHome() {
 
     clearTimers();
+
 
     speechSynthesis.cancel();
 
@@ -1000,12 +1337,13 @@ function goHome() {
 
 
 // =====================================================
-// RESTART
+// PRACTICE AGAIN
 // =====================================================
 
 function restartInterview() {
 
     clearTimers();
+
 
     speechSynthesis.cancel();
 
@@ -1015,6 +1353,13 @@ function restartInterview() {
     allAnswers = [];
 
     currentTranscript = "";
+
+
+    // IMPORTANT:
+    // Select a completely new random set
+    // of 5 questions.
+
+    selectRandomQuestions();
 
 
     document
@@ -1028,4 +1373,5 @@ function restartInterview() {
 
 
     showQuestion();
+
 }
